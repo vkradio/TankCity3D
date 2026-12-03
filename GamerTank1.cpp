@@ -88,7 +88,7 @@ void GamerTank1::Crash(DWORD typ)
 	}
 }
 
-void GamerTank1::CreateGTank(DWORD start_time, DWORD xx, DWORD yy, DWORD typ) // бпелъ !
+void GamerTank1::CreateGTank(DWORD start_time, DWORD xx, DWORD yy, DWORD typ) // п▓п═п∙п°п╞ !
 {
 	 x        = (int(xx) - 22) * 40;
 	fx        = (float(xx) - 22) * 40;
@@ -145,7 +145,7 @@ void GamerTank1::MoveGun(DWORD vector)
 	vec_gun = vector;
 }
 
-BOOLEAN GamerTank1::Shot(DWORD newtime) // юкцнпхрл ондяверю бпелемх яндепфхр яанимши бюпхюмр !
+BOOLEAN GamerTank1::Shot(DWORD newtime) // п░п⌡п⌠п·п═п≤п╒п° п÷п·п■п║п╖п∙п╒п░ п▓п═п∙п°п∙п²п≤ п║п·п■п∙п═п√п≤п╒ п║п▒п·п≥п²п╚п≥ п▓п░п═п≤п░п²п╒ !
 {
 	switch (tank_type)
 	{

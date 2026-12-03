@@ -2,13 +2,13 @@
 #define __DIRECTMUSIC1_H__
 
 /*
-Архитектура модуля MIDI:
+РђСЂС…РёС‚РµРєС‚СѓСЂР° РјРѕРґСѓР»СЏ MIDI:
 
-1. Инициализация.                  void InitMIDI(HWND win);
-2. Деинициализация.                void CloseMIDI();
-3. Загрузка файла.                 void LoadMIDIFile(WCHAR* fName);
-5. Воспроизведение файла.          void PlayMIDIFile();
-4. Остановка и выгрузка файла.     void StopAndUnloadMIDIFile();
+1. РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ.                  void InitMIDI(HWND win);
+2. Р”РµРёРЅРёС†РёР°Р»РёР·Р°С†РёСЏ.                void CloseMIDI();
+3. Р—Р°РіСЂСѓР·РєР° С„Р°Р№Р»Р°.                 void LoadMIDIFile(WCHAR* fName);
+5. Р’РѕСЃРїСЂРѕРёР·РІРµРґРµРЅРёРµ С„Р°Р№Р»Р°.          void PlayMIDIFile();
+4. РћСЃС‚Р°РЅРѕРІРєР° Рё РІС‹РіСЂСѓР·РєР° С„Р°Р№Р»Р°.     void StopAndUnloadMIDIFile();
 */
 
 void InitMIDI(HWND win);

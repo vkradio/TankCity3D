@@ -30,10 +30,10 @@ void Sound1::SoundLoad(DWORD sType)
 
 	ZeroMemory(&pcmwf, sizeof(PCMWAVEFORMAT));
 	pcmwf.wf.wFormatTag      = WAVE_FORMAT_PCM;
-	pcmwf.wf.nChannels       = 1;     // Моно
-	pcmwf.wf.nSamplesPerSec  = 22050; // 22 КГц
-	pcmwf.wBitsPerSample     = 16;    // 16 бит
-	pcmwf.wf.nBlockAlign     = 2;     // 2 байта на сэмпл
+	pcmwf.wf.nChannels       = 1;     // РњРѕРЅРѕ
+	pcmwf.wf.nSamplesPerSec  = 22050; // 22 РљР“С†
+	pcmwf.wBitsPerSample     = 16;    // 16 Р±РёС‚
+	pcmwf.wf.nBlockAlign     = 2;     // 2 Р±Р°Р№С‚Р° РЅР° СЃСЌРјРїР»
 	pcmwf.wf.nAvgBytesPerSec = pcmwf.wf.nSamplesPerSec * pcmwf.wf.nBlockAlign;
 	ZeroMemory(&dsbd, sizeof(DSBUFFERDESC));
 	dsbd.dwSize        = sizeof(DSBUFFERDESC);

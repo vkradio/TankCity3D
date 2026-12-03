@@ -39,14 +39,14 @@ DEFINE_GUID(DXFILEOBJ_TextureFilename,
 0xA42790E1, 0x7810, 0x11cf, 0x8F, 0x52, 0x00, 0x40, 0x33, 0x35, 0x94, 0xA3);
 
 /*
- *   Конструктор - пустой.
+ *   РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ - РїСѓСЃС‚РѕР№.
  */
 Mesh1::Mesh1()
 {
 }
 
 /*
- *   Деструктор - уборка мусора.
+ *   Р”РµСЃС‚СЂСѓРєС‚РѕСЂ - СѓР±РѕСЂРєР° РјСѓСЃРѕСЂР°.
  */
 Mesh1::~Mesh1()
 {
@@ -70,22 +70,22 @@ Mesh1::~Mesh1()
 
 /*
  *   Mesh1::LoadMesh
- *   Загрузка сырых параметров меша для обработки.
+ *   Р—Р°РіСЂСѓР·РєР° СЃС‹СЂС‹С… РїР°СЂР°РјРµС‚СЂРѕРІ РјРµС€Р° РґР»СЏ РѕР±СЂР°Р±РѕС‚РєРё.
  */
 void Mesh1::LoadMesh()//(DWORD nver, Vector *ver, Vector *nor, Coords2d *crd, DWORD nfac, LPVOID fac)
 {
 	DWORD i;
-	// Запись пространственных координат вертексов:
+	// Р—Р°РїРёСЃСЊ РїСЂРѕСЃС‚СЂР°РЅСЃС‚РІРµРЅРЅС‹С… РєРѕРѕСЂРґРёРЅР°С‚ РІРµСЂС‚РµРєСЃРѕРІ:
 	npVertices = (*numVertices);//nver;
 	pvertices = (Vector*)malloc(npVertices * sizeof(Vector));
 	CopyMemory(pvertices, /*ver*/vertices, npVertices * sizeof(Vector));
-	// Запись векторов нормалей:
+	// Р—Р°РїРёСЃСЊ РІРµРєС‚РѕСЂРѕРІ РЅРѕСЂРјР°Р»РµР№:
 	pnormals = (Vector*)malloc(npVertices * sizeof(Vector));
 	CopyMemory(pnormals, /*nor*/normals, npVertices * sizeof(Vector));
-	// Запись текстурных координат:
+	// Р—Р°РїРёСЃСЊ С‚РµРєСЃС‚СѓСЂРЅС‹С… РєРѕРѕСЂРґРёРЅР°С‚:
 	ptextureCoords = (Coords2d*)malloc(npVertices * sizeof(Coords2d));
 	CopyMemory(ptextureCoords, /*crd*/textureCoords, npVertices * sizeof(Coords2d));
-	// Запись индексов фейсов:
+	// Р—Р°РїРёСЃСЊ РёРЅРґРµРєСЃРѕРІ С„РµР№СЃРѕРІ:
 	npFaces = (*numFaces);//nfac;
 	/*pfaces = (MeshFace*)malloc(npFaces * sizeof(MeshFace));
 	for (i = 0; i < npFaces; i++)
@@ -105,7 +105,7 @@ void Mesh1::LoadMesh()//(DWORD nver, Vector *ver, Vector *nor, Coords2d *crd, DW
 
 /*
  *   Mesh1::ConvertMesh1
- *   Конвертация сырого меша в формат монолитного массива D3DVERTEX.
+ *   РљРѕРЅРІРµСЂС‚Р°С†РёСЏ СЃС‹СЂРѕРіРѕ РјРµС€Р° РІ С„РѕСЂРјР°С‚ РјРѕРЅРѕР»РёС‚РЅРѕРіРѕ РјР°СЃСЃРёРІР° D3DVERTEX.
  */
 void Mesh1::ConvertMesh1()
 {
@@ -147,7 +147,7 @@ void Mesh1::ConvertMesh1()
 
 /*
  *   Mesh1::AskMemoryLength
- *   Запрос длины обработанного меша в байтах.
+ *   Р—Р°РїСЂРѕСЃ РґР»РёРЅС‹ РѕР±СЂР°Р±РѕС‚Р°РЅРЅРѕРіРѕ РјРµС€Р° РІ Р±Р°Р№С‚Р°С….
  */
 DWORD Mesh1::AskMemoryLength()
 {
@@ -156,7 +156,7 @@ DWORD Mesh1::AskMemoryLength()
 
 /*
  *   Mesh1::ReadD3DMesh
- *   Копирование обработанного меша во внешнюю переменную.
+ *   РљРѕРїРёСЂРѕРІР°РЅРёРµ РѕР±СЂР°Р±РѕС‚Р°РЅРЅРѕРіРѕ РјРµС€Р° РІРѕ РІРЅРµС€РЅСЋСЋ РїРµСЂРµРјРµРЅРЅСѓСЋ.
  */
 void Mesh1::ReadD3DMesh(D3DVERTEX *varray)
 {

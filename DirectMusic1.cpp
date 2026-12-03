@@ -68,7 +68,7 @@ HRESULT FreeDirectMusic()
     // closed down.
     g_pPerf->Stop(NULL, NULL, 0, 0);
  
-    // Unload instruments – this will cause silence.
+    // Unload instruments â€“ this will cause silence.
     // CloseDown unloads all instruments, so this call is also not 
     // strictly necessary.
     g_pMIDIseg->SetParam(GUID_Unload, -1, 0, 0, (void*)g_pPerf);

@@ -101,11 +101,11 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 
 	server.InitGfx(win, hInst);
 	/*
-	ЛЕГЕНДА game_state:
-	1. режим меню / хелп;
-	2. режим загрузки этапа (интро);
-	3. режим выгрузки этапа (интро).
-	4. режим игры;
+	Р›Р•Р“Р•РќР”Рђ game_state:
+	1. СЂРµР¶РёРј РјРµРЅСЋ / С…РµР»Рї;
+	2. СЂРµР¶РёРј Р·Р°РіСЂСѓР·РєРё СЌС‚Р°РїР° (РёРЅС‚СЂРѕ);
+	3. СЂРµР¶РёРј РІС‹РіСЂСѓР·РєРё СЌС‚Р°РїР° (РёРЅС‚СЂРѕ).
+	4. СЂРµР¶РёРј РёРіСЂС‹;
 	*/
 	server.game_state    = 1;
 	server.mode_filtered = FALSE;
@@ -124,7 +124,7 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 		}
 		switch (server.game_state)
 		{
-		case 1 : // Меню.
+		case 1 : // РњРµРЅСЋ.
 			temp_menu1 = server.DoMenu();
 			if (temp_menu1)
 			{
@@ -140,7 +140,7 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 				}
 			}
 			break;
-		case 2 : // Первая загрузка этапа.
+		case 2 : // РџРµСЂРІР°СЏ Р·Р°РіСЂСѓР·РєР° СЌС‚Р°РїР°.
 			server.GetTicks();
 			if (!server.DoGameIntro())
 			{
@@ -148,7 +148,7 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 				server.game_state = 4;
 			}
 			break;
-		case 3 : // Меж-этапное интро.
+		case 3 : // РњРµР¶-СЌС‚Р°РїРЅРѕРµ РёРЅС‚СЂРѕ.
 			server.GetTicks();
 			if (!server.DoGameIntro())
 			{
@@ -156,7 +156,7 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 				server.game_state = 4;
 			}
 			break;
-		case 4 : // Игра.
+		case 4 : // РРіСЂР°.
 			if (server.PackKbdSignals() != 0)
 			{
 				server.game_state = 5;
@@ -198,7 +198,7 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 				//server.TestVisualiseFire1();
 			}
 			break;
-		case 5 : // Поражение / выход.
+		case 5 : // РџРѕСЂР°Р¶РµРЅРёРµ / РІС‹С…РѕРґ.
 			server.GetTicks();
 			if (!server.DoCityDest())
 			{

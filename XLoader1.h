@@ -80,24 +80,24 @@ private:
 	LPVOID                  filename;
 
 	// Source:
-	DWORD        npVertices;      // Количество оригинальных вертексов.
-	Vector      *pvertices;       // Вектора вертексов.
-	Vector      *pnormals;        // Вектора нормалей.
-	Coords2d    *ptextureCoords;  // Текстурные координаты.
-	DWORD        npFaces;         // Количество оригинальных фейсов.
-	FaceIndexed *pfaces;          // Индексы фейсов (свой формат).
+	DWORD        npVertices;      // РљРѕР»РёС‡РµСЃС‚РІРѕ РѕСЂРёРіРёРЅР°Р»СЊРЅС‹С… РІРµСЂС‚РµРєСЃРѕРІ.
+	Vector      *pvertices;       // Р’РµРєС‚РѕСЂР° РІРµСЂС‚РµРєСЃРѕРІ.
+	Vector      *pnormals;        // Р’РµРєС‚РѕСЂР° РЅРѕСЂРјР°Р»РµР№.
+	Coords2d    *ptextureCoords;  // РўРµРєСЃС‚СѓСЂРЅС‹Рµ РєРѕРѕСЂРґРёРЅР°С‚С‹.
+	DWORD        npFaces;         // РљРѕР»РёС‡РµСЃС‚РІРѕ РѕСЂРёРіРёРЅР°Р»СЊРЅС‹С… С„РµР№СЃРѕРІ.
+	FaceIndexed *pfaces;          // РРЅРґРµРєСЃС‹ С„РµР№СЃРѕРІ (СЃРІРѕР№ С„РѕСЂРјР°С‚).
 	// Converted:
-	DWORD        nVertices;       // Количество сконверченых вертексов.
-	D3DVERTEX   *verticesD3D;     // Массив сконверченных вертексов.
+	DWORD        nVertices;       // РљРѕР»РёС‡РµСЃС‚РІРѕ СЃРєРѕРЅРІРµСЂС‡РµРЅС‹С… РІРµСЂС‚РµРєСЃРѕРІ.
+	D3DVERTEX   *verticesD3D;     // РњР°СЃСЃРёРІ СЃРєРѕРЅРІРµСЂС‡РµРЅРЅС‹С… РІРµСЂС‚РµРєСЃРѕРІ.
 protected:
 public:
 	Mesh1();
 	~Mesh1();
-	void  ReadMesh();             // Чтение файла.
-	void  LoadMesh();             // Запись считанного файла (сырые параметры).
-	void  ConvertMesh1();         // Конвертация в нормальный меш.
-	DWORD AskMemoryLength();      // Запрос размера памяти под D3DVERTEX*.
-	void  ReadD3DMesh(D3DVERTEX *varray); // Запись D3DVERTEX*.
+	void  ReadMesh();             // Р§С‚РµРЅРёРµ С„Р°Р№Р»Р°.
+	void  LoadMesh();             // Р—Р°РїРёСЃСЊ СЃС‡РёС‚Р°РЅРЅРѕРіРѕ С„Р°Р№Р»Р° (СЃС‹СЂС‹Рµ РїР°СЂР°РјРµС‚СЂС‹).
+	void  ConvertMesh1();         // РљРѕРЅРІРµСЂС‚Р°С†РёСЏ РІ РЅРѕСЂРјР°Р»СЊРЅС‹Р№ РјРµС€.
+	DWORD AskMemoryLength();      // Р—Р°РїСЂРѕСЃ СЂР°Р·РјРµСЂР° РїР°РјСЏС‚Рё РїРѕРґ D3DVERTEX*.
+	void  ReadD3DMesh(D3DVERTEX *varray); // Р—Р°РїРёСЃСЊ D3DVERTEX*.
 };
 
 #endif

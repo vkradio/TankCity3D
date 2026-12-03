@@ -105,7 +105,7 @@ extern LPD3DVERTEX geometry[];
 extern HWND                  win;
 extern HINSTANCE             hInst;
 
-// Переменные D3DX:
+// РџРµСЂРµРјРµРЅРЅС‹Рµ D3DX:
 extern LPD3DXCONTEXT pContext;
 
 #endif

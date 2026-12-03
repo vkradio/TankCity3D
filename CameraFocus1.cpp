@@ -42,7 +42,7 @@ BOOLEAN CameraFocus1::Update(DWORD tick)
 	{
 	case CF1_STATE_EXPLODE :
 		timer += ttime;
-		if (timer >= 100) // 1 сек для задержки при подрыве танка игрока
+		if (timer >= 100) // 1 СЃРµРє РґР»СЏ Р·Р°РґРµСЂР¶РєРё РїСЂРё РїРѕРґСЂС‹РІРµ С‚Р°РЅРєР° РёРіСЂРѕРєР°
 		{
 			timer = 0;
 			state = CF1_STATE_MOVE;
@@ -58,7 +58,7 @@ BOOLEAN CameraFocus1::Update(DWORD tick)
 		break;
 	case CF1_STATE_BIRTH :
 		timer += ttime;
-		if (timer >= 100) // 1 сек задержки перед рождением танка игрока
+		if (timer >= 100) // 1 СЃРµРє Р·Р°РґРµСЂР¶РєРё РїРµСЂРµРґ СЂРѕР¶РґРµРЅРёРµРј С‚Р°РЅРєР° РёРіСЂРѕРєР°
 		{
 			Init();
 			return TRUE;

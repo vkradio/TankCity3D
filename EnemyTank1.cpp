@@ -191,7 +191,7 @@ void EnemyTank1::MoveGun(DWORD vector)
 	vec_gun = vector;
 }
 
-BOOLEAN EnemyTank1::Shot(DWORD newtime) // ¿À√Œ–»“Ã œŒƒ—◊≈“¿ ¬–≈Ã≈Õ» —Œƒ≈–∆»“ —¡Œ…Õ€… ¬¿–»¿Õ“ !
+BOOLEAN EnemyTank1::Shot(DWORD newtime) // –ê–õ–ì–û–†–ò–¢–ú –ü–û–î–°–ß–ï–¢–ê –í–†–ï–ú–ï–ù–ò –°–û–î–ï–†–ñ–ò–¢ –°–ë–û–ô–ù–´–ô –í–ê–†–ò–ê–ù–¢ !
 {
 	switch (tank_type)
 	{
@@ -324,7 +324,7 @@ void EnemyTank1::ExecuteMoveSequence()
 	/*int sumv = int(vec);
 	if (move_need_vector != DWORD(sumv))
 	{
-		int deg;   // œ–»Ã»“»¬Õ€… ¿À√Œ–»“Ã !
+		int deg;   // –ü–†–ò–ú–ò–¢–ò–í–ù–´–ô –ê–õ–ì–û–†–ò–¢–ú !
 		if (move_need_vector == 0)
 			move_need_vector = 32;
 		if (sumv == 0)
@@ -361,7 +361,7 @@ void EnemyTank1::ExecuteMoveSequence()
 
 	/*if (move_need_vector != vec)
 	{
-		int deg;   // œ–»Ã»“»¬Õ€… ¿À√Œ–»“Ã !
+		int deg;   // –ü–†–ò–ú–ò–¢–ò–í–ù–´–ô –ê–õ–ì–û–†–ò–¢–ú !
 		if (vec < move_need_vector)
 			deg =  1;
 		else
@@ -397,7 +397,7 @@ void EnemyTank1::ExecuteGunSequence()
 		sumv += 32;
 	if (gun_need_vector != DWORD(sumv))
 	{
-		int deg;   // œ–»Ã»“»¬Õ€… ¿À√Œ–»“Ã !
+		int deg;   // –ü–†–ò–ú–ò–¢–ò–í–ù–´–ô –ê–õ–ì–û–†–ò–¢–ú !
 		if (gun_need_vector == 0)
 			gun_need_vector = 32;
 		if (sumv == 0)
