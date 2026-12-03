@@ -1518,32 +1518,32 @@ void Server1::Sound()
 // TODO: There is a quick fix for a memory error. Need to analyze the logic and make a really correct fix.
 void Server1::SanitizeArr1(int& promtx, int& promty)
 {
-	if (promtx >= 22)
-	{
-		promtx = 21;
-	}
-	else if (promtx < 0)
-	{
-		promtx = 0;
-	}
+    if (promtx >= 22)
+    {
+        promtx = 21;
+    }
+    else if (promtx < 0)
+    {
+        promtx = 0;
+    }
 
-	if (promty >= 21)
-	{
-		promty = 21;
-	}
-	else if (promty < 0)
-	{
-		promty = 0;
-	}
+    if (promty >= 21)
+    {
+        promty = 21;
+    }
+    else if (promty < 0)
+    {
+        promty = 0;
+    }
 }
 
 // TODO: There is a quick fix for a memory error. Need to analyze the logic and make a really correct fix.
 void Server1::SanitizeArr1Value(DWORD& arrValue)
 {
-	if (arrValue >= 5)
-	{
-		arrValue = 5;
-	}
+    if (arrValue >= 5)
+    {
+        arrValue = 5;
+    }
 }
 
 void Server1::FillArr()
@@ -1584,14 +1584,14 @@ if ((bserver.IsBonus()) && (bserver.IsVisible()))
 	int promtx = xx / 40 - x / 40 + 11;
 	int promty = yy / 40 - y / 40 + 11;
 
-		SanitizeArr1(promtx, promty);
+    SanitizeArr1(promtx, promty);
 
 	// Проверка на попадание объекта в поле зрения.
 	if ((arr1[promty][promtx] < 5) && (((xx > (x - 400)) && (xx < (x + 400))) && ((yy > (y - 400)) && (yy < (y + 400)))))
 	{
 		arr1[promty][promtx] += 1;
 
-			SanitizeArr1Value(arr1[promty][promtx]);
+        SanitizeArr1Value(arr1[promty][promtx]);
 
 		arr2[arr1[promty][promtx]][promty][promtx] = counter1;
 		arr3[0][counter1] = OBJECT_BONUS;
@@ -1613,14 +1613,14 @@ if (gbase.Is())
 			int promtx = xx / 40 - x / 40 + 11;
 			int promty = yy / 40 - y / 40 + 11;
 
-			SanitizeArr1(promtx, promty);
+            SanitizeArr1(promtx, promty);
 
 			// Проверка на попадание объекта в поле зрения.
 			if ((arr1[promty][promtx] < 5) && (((xx > (x - 400)) && (xx < (x + 400))) && ((yy > (y - 400)) && (yy < (y + 400)))))
 			{
 				arr1[promty][promtx]++;
 
-				SanitizeArr1Value(arr1[promty][promtx]);
+                SanitizeArr1Value(arr1[promty][promtx]);
 
 				arr2[arr1[promty][promtx]][promty][promtx] = counter1;
 				arr3[0][counter1] = OBJECT_GBASE;
@@ -1641,14 +1641,14 @@ for (i = 0; i < 10; i++) // 10 - количество проверяемых о�
 		int promtx = xx / 40 - x / 40 + 11;
 		int promty = yy / 40 - y / 40 + 11;
 
-			SanitizeArr1(promtx, promty);
+        SanitizeArr1(promtx, promty);
 
 		// Проверка на попадание объекта в поле зрения.
 		if ((arr1[promty][promtx] < 5) && (((xx > (x - 400)) && (xx < (x + 400))) && ((yy > (y - 400)) && (yy < (y + 400)))))
 		{
 			arr1[promty][promtx] += 1;
 
-				SanitizeArr1Value(arr1[promty][promtx]);
+            SanitizeArr1Value(arr1[promty][promtx]);
 
 			arr2[arr1[promty][promtx]][promty][promtx] = counter1;
 			arr3[0][counter1] = OBJECT_EBASE;
@@ -1668,14 +1668,14 @@ for (i = 0; i < 20; i++) // 20 - количество проверяемых о�
 		int promtx = xx / 40 - x / 40 + 11;
 		int promty = yy / 40 - y / 40 + 11;
 
-			SanitizeArr1(promtx, promty);
+        SanitizeArr1(promtx, promty);
 
 		// Проверка на попадание объекта в поле зрения.
 		if ((arr1[promty][promtx] < 5) && (((xx > (x - 400)) && (xx < (x + 400))) && ((yy > (y - 400)) && (yy < (y + 400)))))
 		{
 			arr1[promty][promtx] += 1;
 
-				SanitizeArr1Value(arr1[promty][promtx]);
+            SanitizeArr1Value(arr1[promty][promtx]);
 
 			arr2[arr1[promty][promtx]][promty][promtx] = counter1;
 			arr3[0][counter1] = OBJECT_ETANK;
@@ -1694,14 +1694,14 @@ for (i = 0; i < 50; i++)
 		int promtx = xx / 40 - x / 40 + 11;
 		int promty = yy / 40 - y / 40 + 11;
 
-			SanitizeArr1(promtx, promty);
+        SanitizeArr1(promtx, promty);
 
 		// Проверка на попадание объекта в поле зрения.
 		if ((arr1[promty][promtx] < 5) && (((xx > (x - 400)) && (xx < (x + 400))) && ((yy > (y - 400)) && (yy < (y + 400)))))
 		{
 			arr1[promty][promtx] += 1;
 
-				SanitizeArr1Value(arr1[promty][promtx]);
+            SanitizeArr1Value(arr1[promty][promtx]);
 
 			arr2[arr1[promty][promtx]][promty][promtx] = counter1;
 			arr3[0][counter1] = OBJECT_WEAPON;
@@ -1720,13 +1720,13 @@ if (gtank.IsLive())
 	int promtx = xx / 40 - x / 40 + 11;
 	int promty = yy / 40 - y / 40 + 11;
 
-		SanitizeArr1(promtx, promty);
+    SanitizeArr1(promtx, promty);
 
 	if ((arr1[promty][promtx] < 5) && (((xx > (x - 400)) && (xx < (x + 400))) && ((yy > (y - 400)) && (yy < (y + 400)))))
 	{
 		arr1[promty][promtx] += 1;
 
-			SanitizeArr1Value(arr1[promty][promtx]);
+        SanitizeArr1Value(arr1[promty][promtx]);
 
 		arr2[arr1[promty][promtx]][promty][promtx] = counter1;
 		arr3[0][counter1] = OBJECT_GTANK;
@@ -1747,13 +1747,13 @@ for (i = 0; i < 50; i++)
 		int promtx = xx / 40 - x / 40 + 11;
 		int promty = yy / 40 - y / 40 + 11;
 
-			SanitizeArr1(promtx, promty);
+        SanitizeArr1(promtx, promty);
 
 		if ((arr1[promty][promtx] < 5) && (((xx > (x - 400)) && (xx < (x + 400))) && ((yy > (y - 400)) && (yy < (y + 400)))))
 		{
 			arr1[promty][promtx] += 1;
 
-				SanitizeArr1Value(arr1[promty][promtx]);
+            SanitizeArr1Value(arr1[promty][promtx]);
 
 			arr2[arr1[promty][promtx]][promty][promtx] = counter1;
 			arr3[0][counter1] = OBJECT_EXPLODE;
@@ -2069,11 +2069,11 @@ void Server1::ReloadTime()
 
 void Server1::ShowError(HRESULT hr)
 {
-	char errText[512];
-	char d3dxStr[256] = { 0 };
-	D3DXGetErrorString(hr, 256, d3dxStr);
-	sprintf(errText, "D3DXCreateContextEx failed!\nHRESULT: 0x%08X\n%s", hr, d3dxStr);
-	MessageBoxA(win, errText, "D3DX Error", MB_OK | MB_ICONERROR);
+    char errText[512];
+    char d3dxStr[256] = { 0 };
+    D3DXGetErrorString(hr, 256, d3dxStr);
+    sprintf(errText, "D3DXCreateContextEx failed!\nHRESULT: 0x%08X\n%s", hr, d3dxStr);
+    MessageBoxA(win, errText, "D3DX Error", MB_OK | MB_ICONERROR);
 }
 
 BOOLEAN Server1::InitGfx(HWND win, HINSTANCE hInst)
@@ -2163,8 +2163,8 @@ BOOLEAN Server1::InitGfx(HWND win, HINSTANCE hInst)
 		D3DX_DEFAULT,            // Частота.
 		&pContext ) ) )          // Контекст.
 	{
-		ShowError(hr);
-		return FALSE;
+        ShowError(hr);
+        return FALSE;
 	}
 
 
@@ -2313,7 +2313,7 @@ BOOLEAN Server1::InitGfx(HWND win, HINSTANCE hInst)
 	hr = lp_D3DDevice->SetRenderState(D3DRENDERSTATE_AMBIENT, 0x55555555);
 
 
-	ZeroMemory(mtr_exp1, sizeof(mtr_exp1));
+    ZeroMemory(mtr_exp1, sizeof(mtr_exp1));
 	for (DWORD ii = 0; ii < 9; ii++)
 	{
 		mtr_exp1[ii].specular.r = 0.0f;
