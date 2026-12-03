@@ -2,6 +2,7 @@
 #include "Helpers1.h"
 #include "globals.h"
 #include "server1.h"
+#include <stdio.h>
 
 //#define MODE_TEXTURED
 //#define MODE_EXTHIDDEN
@@ -2005,6 +2006,15 @@ void Server1::ReloadTime()
 	lglobal_tick = ttemp;
 }
 
+void Server1::ShowError(HRESULT hr)
+{
+	char errText[512];
+	char d3dxStr[256] = { 0 };
+	D3DXGetErrorString(hr, 256, d3dxStr);
+	sprintf(errText, "D3DXCreateContextEx failed!\nHRESULT: 0x%08X\n%s", hr, d3dxStr);
+	MessageBoxA(win, errText, "D3DX Error", MB_OK | MB_ICONERROR);
+}
+
 BOOLEAN Server1::InitGfx(HWND win, HINSTANCE hInst)
 {
 	Mesh1* m = new Mesh1();
@@ -2036,11 +2046,11 @@ BOOLEAN Server1::InitGfx(HWND win, HINSTANCE hInst)
 	
 	DirectInputCreateEx(hInst, DIRECTINPUT_VERSION, IID_IDirectInput7, (void**)&lp_DI, NULL);
 	lp_DI->CreateDeviceEx(GUID_SysKeyboard, IID_IDirectInputDevice7, (void**)&lp_DIKeyboard, NULL);
-	lp_DIKeyboard->SetCooperativeLevel(win, DISCL_BACKGROUND|DISCL_EXCLUSIVE);
+	lp_DIKeyboard->SetCooperativeLevel(win, /*DISCL_BACKGROUND|DISCL_EXCLUSIVE*/ DISCL_NONEXCLUSIVE);
 	lp_DIKeyboard->SetDataFormat(&c_dfDIKeyboard);
 	lp_DIKeyboard->Acquire();
 	lp_DI->CreateDeviceEx(GUID_SysMouse, IID_IDirectInputDevice7, (void**)&lp_DIMouse, NULL);
-	lp_DIMouse->SetCooperativeLevel(win, DISCL_FOREGROUND|DISCL_EXCLUSIVE);
+	lp_DIMouse->SetCooperativeLevel(win, /*DISCL_FOREGROUND|DISCL_EXCLUSIVE*/ DISCL_NONEXCLUSIVE);
 	lp_DIMouse->SetDataFormat(&c_dfDIMouse);
 	lp_DIMouse->Acquire();
 	//---
@@ -2079,7 +2089,7 @@ BOOLEAN Server1::InitGfx(HWND win, HINSTANCE hInst)
 	// Создание контекста, содержащего устройства:
 	if ( FAILED( hr = D3DXCreateContextEx(
 		D3DX_DEFAULT,            // Наивысший возможный уровень акселерации.
-		D3DX_CONTEXT_FULLSCREEN, // (было 0)
+		0, //D3DX_CONTEXT_FULLSCREEN, // (было 0)
 		win,                     // Окно.
 		NULL,                    // Фокус окна.
 		D3DX_DEFAULT,            // 16-бит цвет по дефолту в фул-скрине.
@@ -2087,12 +2097,13 @@ BOOLEAN Server1::InitGfx(HWND win, HINSTANCE hInst)
 		D3DX_DEFAULT,            // Глубина, дефолт - максимум.
 		0,                       // Стенцил.
 		1,                       // Количество бэк-буферов. Можно ставить дефолт (1).
-		D3DX_DEFAULT,            // Ширина. Дефолт - 640.
-		D3DX_DEFAULT,            // Высота. Дефолт - 480.
+		640, // D3DX_DEFAULT,            // Ширина. Дефолт - 640.
+		480, // D3DX_DEFAULT,            // Высота. Дефолт - 480.
 		D3DX_DEFAULT,            // Частота.
 		&pContext ) ) )          // Контекст.
 	{
-		//return hr;
+		ShowError(hr);
+		return FALSE;
 	}
 
 

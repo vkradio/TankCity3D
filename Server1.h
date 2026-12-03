@@ -26,6 +26,7 @@ class Server1
 private:
 
 	void ReloadTime();
+	void ShowError(HRESULT hr);
 
 BOOLEAN              d_useHardware;
 BOOLEAN              d_useFlipping;
