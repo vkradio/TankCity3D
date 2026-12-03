@@ -2553,32 +2553,32 @@ void Server1::CloseProgram()
 
 BOOLEAN Server1::IsRegistered()
 {
-	isRegistered = FALSE;
-DWORD temp   = 0;
-LPSTR fname  = "sdata.txt";
-HANDLE hndl  = CreateFile(fname, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
-DWORD regKey = 0;
-DWORD locI;
-if (SeekNewLine(hndl))
-{
-	//regKey = ReadDigits(hndl, 8);
-	DWORD tempResult = 0;
-	for (locI = 0; locI < 8; locI++)
-	{
-		tempResult += ReadDigits(hndl, 1);//DigitAtX(regKey, 8 - locI);
-	}
-	while (DigitsInNumber(tempResult) > 1)
-	{
-		DWORD temp2 = 0;
-		for (locI = 0; locI < DigitsInNumber(tempResult); locI++)
-			temp2 += DigitAtX(tempResult, DigitsInNumber(tempResult) - locI);
-		tempResult = temp2;
-	}
-	if (tempResult == 7)
-		isRegistered = TRUE;
-}
-CloseHandle(hndl);
-//isRegistered = TRUE;
+//	isRegistered = FALSE;
+//DWORD temp   = 0;
+//LPSTR fname  = "sdata.txt";
+//HANDLE hndl  = CreateFile(fname, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+//DWORD regKey = 0;
+//DWORD locI;
+//if (SeekNewLine(hndl))
+//{
+//	//regKey = ReadDigits(hndl, 8);
+//	DWORD tempResult = 0;
+//	for (locI = 0; locI < 8; locI++)
+//	{
+//		tempResult += ReadDigits(hndl, 1);//DigitAtX(regKey, 8 - locI);
+//	}
+//	while (DigitsInNumber(tempResult) > 1)
+//	{
+//		DWORD temp2 = 0;
+//		for (locI = 0; locI < DigitsInNumber(tempResult); locI++)
+//			temp2 += DigitAtX(tempResult, DigitsInNumber(tempResult) - locI);
+//		tempResult = temp2;
+//	}
+//	if (tempResult == 7)
+//		isRegistered = TRUE;
+//}
+//CloseHandle(hndl);
+    isRegistered = TRUE;
 
 	return isRegistered;
 }
