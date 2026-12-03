@@ -53,7 +53,7 @@ BOOLEAN Server1::PackKbdSignals()
 				escape    = FALSE;
 			}
 		}
-		else // пауза
+		else // РїР°СѓР·Р°
 		{
 			DoPause();
 			suspended = FALSE;
@@ -77,7 +77,7 @@ BOOLEAN Server1::PackKbdSignals()
 			suspended  = TRUE;
 			KEY_PAUSE  = TRUE;
 		}
-		// неслужебные сигналы:
+		// РЅРµСЃР»СѓР¶РµР±РЅС‹Рµ СЃРёРіРЅР°Р»С‹:
 		else
 		{
 			if (KEYDOWN(buffer, DIK_UP))
@@ -96,16 +96,16 @@ BOOLEAN Server1::PackKbdSignals()
 			{
 				new_go_rgt = TRUE;
 			}
-			else if (KEYDOWN(buffer, DIK_Z))              // башня влево
+			else if (KEYDOWN(buffer, DIK_Z))              // Р±Р°С€РЅСЏ РІР»РµРІРѕ
 			{
 				new_gun_lft = TRUE;
 			}
-			else if (KEYDOWN(buffer, DIK_X))         // башня вправо
+			else if (KEYDOWN(buffer, DIK_X))         // Р±Р°С€РЅСЏ РІРїСЂР°РІРѕ
 			{
 				new_gun_rgt = TRUE;
 			}
 
-			if (KEYDOWN(buffer, DIK_LSHIFT))         // стрельба
+			if (KEYDOWN(buffer, DIK_LSHIFT))         // СЃС‚СЂРµР»СЊР±Р°
 			{
 				new_shot = TRUE;
 			}
@@ -645,7 +645,7 @@ BOOLEAN Server1::TestETank(int ind, float x, float y, DWORD vec)
 	{
 		switch (bserver.GetType())
 		{
-		case 1 : // Звезда.
+		case 1 : // Р—РІРµР·РґР°.
 			if (!((!isRegistered) && (etank[ind].GetType() == 2)))
 			{
 				if (!etank[ind].IncType())
@@ -655,7 +655,7 @@ BOOLEAN Server1::TestETank(int ind, float x, float y, DWORD vec)
 				}
 			}
 			break;
-		case 2 : // Граната.
+		case 2 : // Р“СЂР°РЅР°С‚Р°.
 			if (gtank.IsLive())
 				gtank.Crash(2);
 			snd.TankExplode();
@@ -671,11 +671,11 @@ BOOLEAN Server1::TestETank(int ind, float x, float y, DWORD vec)
 				}
 			}
 			break;
-		case 3 : // Часы.
+		case 3 : // Р§Р°СЃС‹.
 			if (gtank.IsLive())
 				gtank.Freez(global_tick);
 			break;
-		case 4 : // Этап.
+		case 4 : // Р­С‚Р°Рї.
 			break;
 		}
 		bserver.GetBonus(global_tick);
@@ -768,14 +768,14 @@ BOOLEAN Server1::TestGTank(float x, float y, DWORD vec)
 		IncScore(5);
 		switch (bserver.GetType())
 		{
-		case 1 : // Звезда.
+		case 1 : // Р—РІРµР·РґР°.
 			if (!((!isRegistered) && (gtank.GetType() == 2)))
 			{
 				if (!gtank.IncType())
 					gLives++;
 			}
 			break;
-		case 2 : // Граната.
+		case 2 : // Р“СЂР°РЅР°С‚Р°.
 			for (i = 0; i < 20; i++)
 			{
 				if (etank[i].IsLive())
@@ -791,14 +791,14 @@ BOOLEAN Server1::TestGTank(float x, float y, DWORD vec)
 				}
 			}
 			break;
-		case 3 : // Часы.
+		case 3 : // Р§Р°СЃС‹.
 			for (i = 0; i < 20; i++)
 			{
 				if (etank[i].IsLive())
 					etank[i].Freez(global_tick);
 			}
 			break;
-		case 4 : // Этап.
+		case 4 : // Р­С‚Р°Рї.
 			isNewLevel = TRUE;
 			break;
 		}
@@ -1021,19 +1021,19 @@ void Server1::Rendering()
 		for (j = 21; j >= 11 ; j--)
 			Rend(j, i);
 	}
-	/*// Цикл первой четверти.
+	/*// Р¦РёРєР» РїРµСЂРІРѕР№ С‡РµС‚РІРµСЂС‚Рё.
 	for (i = 21; i >= 0; i--)
 		for (j = 0; j < 11; j++)
 			Rend(j, i);
-	// Цикл второй четверти.
+	// Р¦РёРєР» РІС‚РѕСЂРѕР№ С‡РµС‚РІРµСЂС‚Рё.
 	for (i = 21; i >= 0; i--)
 		for (j = 21; j >= 11 ; j--)
 			Rend(j, i);
-/*	// Цикл третьей четверти.
+/*	// Р¦РёРєР» С‚СЂРµС‚СЊРµР№ С‡РµС‚РІРµСЂС‚Рё.
 	for (i = 0; i < 11; i++)
 		for (j = 0; j < 11; j++)
 			Rend(j, i);
-	// Цикл четвертой четверти.
+	// Р¦РёРєР» С‡РµС‚РІРµСЂС‚РѕР№ С‡РµС‚РІРµСЂС‚Рё.
 	for (i = 0; i < 11; i++)
 		for (j = 21; j >= 11 ; j--)
 			Rend(j, i);*/
@@ -1072,16 +1072,16 @@ void Server1::Rendering()
 		hr = lp_D3DDevice->SetTextureStageState(0, D3DTSS_MINFILTER, D3DTFN_POINT);
 		mode_filtered = FALSE;
 	}
-// Рендеринг сердца и флага:
+// Р РµРЅРґРµСЂРёРЅРі СЃРµСЂРґС†Р° Рё С„Р»Р°РіР°:
 	hr = lp_D3DDevice->DrawPrimitive(D3DPT_TRIANGLELIST, D3DFVF_VERTEX, &geom2_heart1, 6, D3DDP_WAIT);
 	hr = lp_D3DDevice->DrawPrimitive(D3DPT_TRIANGLELIST, D3DFVF_VERTEX, &geom2_flag1, 6, D3DDP_WAIT);
 	hr = lp_D3DDevice->DrawPrimitive(D3DPT_TRIANGLELIST, D3DFVF_VERTEX, &geom2_star1, 6, D3DDP_WAIT);
 
-// Рендеринг FPS:
+// Р РµРЅРґРµСЂРёРЅРі FPS:
 	hr = lp_D3DDevice->DrawPrimitive(D3DPT_TRIANGLELIST, D3DFVF_VERTEX, &geom2_fps1, 6, D3DDP_WAIT);
 	hr = lp_D3DDevice->EndScene();
 
-// Рендеринг жизней:
+// Р РµРЅРґРµСЂРёРЅРі Р¶РёР·РЅРµР№:
 	dig1 = gLives / 10;
 	dig2 = gLives % 10;
 	drec.left   = 47;
@@ -1103,7 +1103,7 @@ void Server1::Rendering()
 	hr = lp_D3DDevice->DrawPrimitive(D3DPT_TRIANGLELIST, D3DFVF_VERTEX, &geom2_lifes1, 6, D3DDP_WAIT);
 	hr = lp_D3DDevice->EndScene();
 
-// Рендеринг номера этапа:
+// Р РµРЅРґРµСЂРёРЅРі РЅРѕРјРµСЂР° СЌС‚Р°РїР°:
 	dig1 = curStage / 10;
 	dig2 = curStage % 10;
 	drec.left   = 47;
@@ -1127,7 +1127,7 @@ void Server1::Rendering()
 #else
 	hr = lp_D3DDevice->SetTexture(0, lp_DDSTexture);
 #endif
-// Рендеринг очков:
+// Р РµРЅРґРµСЂРёРЅРі РѕС‡РєРѕРІ:
 	dig1 = hiScore / 10;
 	dig2 = hiScore % 10;
 	drec.left   = 47;
@@ -1185,7 +1185,7 @@ void Server1::Rendering()
 		hr = pContext->UpdateFrame(0);
 }
 
-// Процедура рендеринга.
+// РџСЂРѕС†РµРґСѓСЂР° СЂРµРЅРґРµСЂРёРЅРіР°.
 void Server1::Rend(int xx, int yy)
 {
 	DWORD i = 0;
@@ -1193,7 +1193,7 @@ void Server1::Rend(int xx, int yy)
 	int   k = 0;
 	HRESULT hr;
 
-	// Взятие координат фокуса.
+	// Р’Р·СЏС‚РёРµ РєРѕРѕСЂРґРёРЅР°С‚ С„РѕРєСѓСЃР°.
 	int x;
 	int y;
 	if (isCFocMove)
@@ -1207,12 +1207,12 @@ void Server1::Rend(int xx, int yy)
 		y = int(gtank.GetY());
 	}
 
-	// Проекция рендерирумого массива на карту.
+	// РџСЂРѕРµРєС†РёСЏ СЂРµРЅРґРµСЂРёСЂСѓРјРѕРіРѕ РјР°СЃСЃРёРІР° РЅР° РєР°СЂС‚Сѓ.
 	int xxx = xx + x / 40 + 11;
 	int yyy = yy + y / 40 + 11;
 
 
-	// Рендеринг динамических объектов.
+	// Р РµРЅРґРµСЂРёРЅРі РґРёРЅР°РјРёС‡РµСЃРєРёС… РѕР±СЉРµРєС‚РѕРІ.
 	D3DMATRIX mat;
 	D3DMATRIX temp;
 	DWORD counter1 = 0;
@@ -1236,7 +1236,7 @@ void Server1::Rend(int xx, int yy)
 			case OBJECT_ETANK :
 				inumber = arr3[1][counter1];
 
-				// Рендеринг корпуса.
+				// Р РµРЅРґРµСЂРёРЅРі РєРѕСЂРїСѓСЃР°.
 				SetRotMX(&mat, 0, 0, (3.14f * 11.25f * etank[inumber].GetVector() / 180));
 				SetTransMX(&temp, float(etank[inumber].GetX()) / 10, float(etank[inumber].GetY()) / 10, 0);
 				MultMX(&mat, &mat, &temp);
@@ -1247,7 +1247,7 @@ void Server1::Rend(int xx, int yy)
 				hr = lp_D3DDevice->DrawPrimitive(D3DPT_LINELIST, D3DFVF_VERTEX, &geom2_tbody1[/*etank[inumber].GetType() - 1*/0], geomv_tbody1[/*etank[inumber].GetType() - 1*/0], D3DDP_WAIT);
 #endif
 
-				// Рендеринг башни.
+				// Р РµРЅРґРµСЂРёРЅРі Р±Р°С€РЅРё.
 				SetRotMX(&mat, 0, 0, (3.14f * 11.25f * (etank[inumber].GetVector() + etank[inumber].GetGunVector()) / 180));
 				SetTransMX(&temp, float(etank[inumber].GetX()) / 10, float(etank[inumber].GetY()) / 10, 0);
 				MultMX(&mat, &mat, &temp);
@@ -1261,7 +1261,7 @@ void Server1::Rend(int xx, int yy)
 			case OBJECT_GTANK :
 				if (!gtank.IsHidden())
 				{
-					// Рендеринг корпуса.
+					// Р РµРЅРґРµСЂРёРЅРі РєРѕСЂРїСѓСЃР°.
 					SetRotMX(&mat, 0, 0, (3.14f * 11.25f * gtank.GetVector() / 180));
 					SetTransMX(&temp, float(gtank.GetX()) / 10, float(gtank.GetY()) / 10, 0);
 					MultMX(&mat, &mat, &temp);
@@ -1272,7 +1272,7 @@ void Server1::Rend(int xx, int yy)
 					hr = lp_D3DDevice->DrawPrimitive(D3DPT_LINELIST, D3DFVF_VERTEX, &geom2_tbody1[/*gtank.GetType() - 1*/0], geomv_tbody1[/*gtank.GetType() - 1*/0], D3DDP_WAIT);
 #endif
 
-					// Рендеринг башни.
+					// Р РµРЅРґРµСЂРёРЅРі Р±Р°С€РЅРё.
 					SetRotMX(&mat, 0, 0, (3.14f * 11.25f * (gtank.GetVector() + gtank.GetGunVector()) / 180));
 					SetTransMX(&temp, float(gtank.GetX()) / 10, float(gtank.GetY()) / 10, 0);
 					MultMX(&mat, &mat, &temp);
@@ -1482,7 +1482,7 @@ void Server1::Rend(int xx, int yy)
 			}
 		}
 	
-	// Рендеринг объекта карты.
+	// Р РµРЅРґРµСЂРёРЅРі РѕР±СЉРµРєС‚Р° РєР°СЂС‚С‹.
 	DWORD content = map.GetContent(DWORD(xxx), DWORD(yyy));
 	if (content != 0)
 	{
@@ -1516,9 +1516,9 @@ void Server1::Sound()
 
 void Server1::FillArr()
 {
-// ЛОКАЛЬНЫЕ:
+// Р›РћРљРђР›Р¬РќР«Р•:
 
-// Координаты фокуса.
+// РљРѕРѕСЂРґРёРЅР°С‚С‹ С„РѕРєСѓСЃР°.
 int x;
 int y;
 if (isCFocMove)
@@ -1535,28 +1535,28 @@ else
 int i = 0;
 int j = 0;
 
-// Инициализация счетчика.
+// РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ СЃС‡РµС‚С‡РёРєР°.
 DWORD counter1 = 0;
 
-// Обнуление основного массива.
+// РћР±РЅСѓР»РµРЅРёРµ РѕСЃРЅРѕРІРЅРѕРіРѕ РјР°СЃСЃРёРІР°.
 for (i = 0; i < 22; i++)
 	for (j = 0; j < 22; j++)
 		arr1[i][j] = 0;
 
-// Просмотр бонуса.
+// РџСЂРѕСЃРјРѕС‚СЂ Р±РѕРЅСѓСЃР°.
 if ((bserver.IsBonus()) && (bserver.IsVisible()))
 {
-	// Координаты рассматриваемого объекта.
+	// РљРѕРѕСЂРґРёРЅР°С‚С‹ СЂР°СЃСЃРјР°С‚СЂРёРІР°РµРјРѕРіРѕ РѕР±СЉРµРєС‚Р°.
 	int xx = (int(bserver.GetX()) - 22) * 40;
 	int yy = (int(bserver.GetY()) - 22) * 40;
 	int promtx = xx / 40 - x / 40 + 11;
 	int promty = yy / 40 - y / 40 + 11;
 
-	// Проверка на попадание объекта в поле зрения.
+	// РџСЂРѕРІРµСЂРєР° РЅР° РїРѕРїР°РґР°РЅРёРµ РѕР±СЉРµРєС‚Р° РІ РїРѕР»Рµ Р·СЂРµРЅРёСЏ.
 	if ((arr1[promty][promtx] < 5) && (((xx > (x - 400)) && (xx < (x + 400))) && ((yy > (y - 400)) && (yy < (y + 400)))))
 	{
 		arr1[promty][promtx] += 1;
-		// ЗДЕСЬ НЕТ ПРОВЕРКИ ГРАНИЦ МАССИВА - ВОЗМОЖЕН СБОЙ !
+		// Р—Р”Р•РЎР¬ РќР•Рў РџР РћР’Р•Р РљР Р“Р РђРќРР¦ РњРђРЎРЎРР’Рђ - Р’РћР—РњРћР–Р•Рќ РЎР‘РћР™ !
 		arr2[arr1[promty][promtx]][promty][promtx] = counter1;
 		arr3[0][counter1] = OBJECT_BONUS;
 		arr3[1][counter1] = i;
@@ -1565,23 +1565,23 @@ if ((bserver.IsBonus()) && (bserver.IsVisible()))
 	}
 }
 	
-// Просмотр базы геймера.
+// РџСЂРѕСЃРјРѕС‚СЂ Р±Р°Р·С‹ РіРµР№РјРµСЂР°.
 if (gbase.Is())
 {
 	//for (i = -1; i <= 1; i++)
 	//	for (j = -1; j <= 1; j++)
 		{
-			// Координаты рассматриваемого объекта.
+			// РљРѕРѕСЂРґРёРЅР°С‚С‹ СЂР°СЃСЃРјР°С‚СЂРёРІР°РµРјРѕРіРѕ РѕР±СЉРµРєС‚Р°.
 			int xx = (int(gbase.GetX()) - 22) * 40;
 			int yy = (int(gbase.GetY()) - 22) * 40;
 			int promtx = xx / 40 - x / 40 + 11;
 			int promty = yy / 40 - y / 40 + 11;
 
-			// Проверка на попадание объекта в поле зрения.
+			// РџСЂРѕРІРµСЂРєР° РЅР° РїРѕРїР°РґР°РЅРёРµ РѕР±СЉРµРєС‚Р° РІ РїРѕР»Рµ Р·СЂРµРЅРёСЏ.
 			if ((arr1[promty][promtx] < 5) && (((xx > (x - 400)) && (xx < (x + 400))) && ((yy > (y - 400)) && (yy < (y + 400)))))
 			{
 				arr1[promty][promtx]++;
-				// ЗДЕСЬ НЕТ ПРОВЕРКИ ГРАНИЦ МАССИВА - ВОЗМОЖЕН СБОЙ !
+				// Р—Р”Р•РЎР¬ РќР•Рў РџР РћР’Р•Р РљР Р“Р РђРќРР¦ РњРђРЎРЎРР’Рђ - Р’РћР—РњРћР–Р•Рќ РЎР‘РћР™ !
 				arr2[arr1[promty][promtx]][promty][promtx] = counter1;
 				arr3[0][counter1] = OBJECT_GBASE;
 				arr3[1][counter1] = i;
@@ -1591,21 +1591,21 @@ if (gbase.Is())
 		}
 }
 	
-// Просмотр баз врага.
-for (i = 0; i < 10; i++) // 10 - количество проверяемых объектов
+// РџСЂРѕСЃРјРѕС‚СЂ Р±Р°Р· РІСЂР°РіР°.
+for (i = 0; i < 10; i++) // 10 - РєРѕР»РёС‡РµСЃС‚РІРѕ РїСЂРѕРІРµСЂСЏРµРјС‹С… РѕР±СЉРµРєС‚РѕРІ
 	if (ebase.Is(i))
 	{
-		// Координаты рассматриваемого объекта.
+		// РљРѕРѕСЂРґРёРЅР°С‚С‹ СЂР°СЃСЃРјР°С‚СЂРёРІР°РµРјРѕРіРѕ РѕР±СЉРµРєС‚Р°.
 		int xx = (int(ebase.GetX(i)) - 22) * 40;
 		int yy = (int(ebase.GetY(i)) - 22) * 40;
 		int promtx = xx / 40 - x / 40 + 11;
 		int promty = yy / 40 - y / 40 + 11;
 
-		// Проверка на попадание объекта в поле зрения.
+		// РџСЂРѕРІРµСЂРєР° РЅР° РїРѕРїР°РґР°РЅРёРµ РѕР±СЉРµРєС‚Р° РІ РїРѕР»Рµ Р·СЂРµРЅРёСЏ.
 		if ((arr1[promty][promtx] < 5) && (((xx > (x - 400)) && (xx < (x + 400))) && ((yy > (y - 400)) && (yy < (y + 400)))))
 		{
 			arr1[promty][promtx] += 1;
-			// ЗДЕСЬ НЕТ ПРОВЕРКИ ГРАНИЦ МАССИВА - ВОЗМОЖЕН СБОЙ !
+			// Р—Р”Р•РЎР¬ РќР•Рў РџР РћР’Р•Р РљР Р“Р РђРќРР¦ РњРђРЎРЎРР’Рђ - Р’РћР—РњРћР–Р•Рќ РЎР‘РћР™ !
 			arr2[arr1[promty][promtx]][promty][promtx] = counter1;
 			arr3[0][counter1] = OBJECT_EBASE;
 			arr3[1][counter1] = i;
@@ -1614,21 +1614,21 @@ for (i = 0; i < 10; i++) // 10 - количество проверяемых объектов
 		}
 	}
 	
-// Просмотр танков противника.
-for (i = 0; i < 20; i++) // 20 - количество проверяемых объектов
+// РџСЂРѕСЃРјРѕС‚СЂ С‚Р°РЅРєРѕРІ РїСЂРѕС‚РёРІРЅРёРєР°.
+for (i = 0; i < 20; i++) // 20 - РєРѕР»РёС‡РµСЃС‚РІРѕ РїСЂРѕРІРµСЂСЏРµРјС‹С… РѕР±СЉРµРєС‚РѕРІ
 	if (etank[i].IsLive())
 	{
-		// Координаты рассматриваемого объекта.
+		// РљРѕРѕСЂРґРёРЅР°С‚С‹ СЂР°СЃСЃРјР°С‚СЂРёРІР°РµРјРѕРіРѕ РѕР±СЉРµРєС‚Р°.
 		int xx = int(etank[i].GetX());
 		int yy = int(etank[i].GetY());
 		int promtx = xx / 40 - x / 40 + 11;
 		int promty = yy / 40 - y / 40 + 11;
 
-		// Проверка на попадание объекта в поле зрения.
+		// РџСЂРѕРІРµСЂРєР° РЅР° РїРѕРїР°РґР°РЅРёРµ РѕР±СЉРµРєС‚Р° РІ РїРѕР»Рµ Р·СЂРµРЅРёСЏ.
 		if ((arr1[promty][promtx] < 5) && (((xx > (x - 400)) && (xx < (x + 400))) && ((yy > (y - 400)) && (yy < (y + 400)))))
 		{
 			arr1[promty][promtx] += 1;
-			// ЗДЕСЬ НЕТ ПРОВЕРКИ ГРАНИЦ МАССИВА - ВОЗМОЖЕН СБОЙ !
+			// Р—Р”Р•РЎР¬ РќР•Рў РџР РћР’Р•Р РљР Р“Р РђРќРР¦ РњРђРЎРЎРР’Рђ - Р’РћР—РњРћР–Р•Рќ РЎР‘РћР™ !
 			arr2[arr1[promty][promtx]][promty][promtx] = counter1;
 			arr3[0][counter1] = OBJECT_ETANK;
 			arr3[1][counter1] = i;
@@ -1640,17 +1640,17 @@ for (i = 0; i < 20; i++) // 20 - количество проверяемых объектов
 for (i = 0; i < 50; i++)
 	if (wep[i].IsLive())
 	{
-		// Координаты рассматриваемого объекта.
+		// РљРѕРѕСЂРґРёРЅР°С‚С‹ СЂР°СЃСЃРјР°С‚СЂРёРІР°РµРјРѕРіРѕ РѕР±СЉРµРєС‚Р°.
 		int xx = int(wep[i].GetX());
 		int yy = int(wep[i].GetY());
 		int promtx = xx / 40 - x / 40 + 11;
 		int promty = yy / 40 - y / 40 + 11;
 
-		// Проверка на попадание объекта в поле зрения.
+		// РџСЂРѕРІРµСЂРєР° РЅР° РїРѕРїР°РґР°РЅРёРµ РѕР±СЉРµРєС‚Р° РІ РїРѕР»Рµ Р·СЂРµРЅРёСЏ.
 		if ((arr1[promty][promtx] < 5) && (((xx > (x - 400)) && (xx < (x + 400))) && ((yy > (y - 400)) && (yy < (y + 400)))))
 		{
 			arr1[promty][promtx] += 1;
-			// ЗДЕСЬ НЕТ ПРОВЕРКИ ГРАНИЦ МАССИВА - ВОЗМОЖЕН СБОЙ !
+			// Р—Р”Р•РЎР¬ РќР•Рў РџР РћР’Р•Р РљР Р“Р РђРќРР¦ РњРђРЎРЎРР’Рђ - Р’РћР—РњРћР–Р•Рќ РЎР‘РћР™ !
 			arr2[arr1[promty][promtx]][promty][promtx] = counter1;
 			arr3[0][counter1] = OBJECT_WEAPON;
 			arr3[1][counter1] = i;
@@ -1659,10 +1659,10 @@ for (i = 0; i < 50; i++)
 		}
 	}
 
-// Просмотр танка игрока.
+// РџСЂРѕСЃРјРѕС‚СЂ С‚Р°РЅРєР° РёРіСЂРѕРєР°.
 if (gtank.IsLive())
 {
-	// Координаты рассматриваемого объекта.
+	// РљРѕРѕСЂРґРёРЅР°С‚С‹ СЂР°СЃСЃРјР°С‚СЂРёРІР°РµРјРѕРіРѕ РѕР±СЉРµРєС‚Р°.
 	int xx = int(gtank.GetX());
 	int yy = int(gtank.GetY());
 	int promtx = xx / 40 - x / 40 + 11;
@@ -1679,12 +1679,12 @@ if (gtank.IsLive())
 	}
 }
 
-// Просмотр взрывов.
+// РџСЂРѕСЃРјРѕС‚СЂ РІР·СЂС‹РІРѕРІ.
 for (i = 0; i < 50; i++)
 {
 	if (exp[i].IsExplode2())
 	{
-		// Координаты рассматриваемого объекта.
+		// РљРѕРѕСЂРґРёРЅР°С‚С‹ СЂР°СЃСЃРјР°С‚СЂРёРІР°РµРјРѕРіРѕ РѕР±СЉРµРєС‚Р°.
 		int xx = exp[i].GetX2();
 		int yy = exp[i].GetY2();
 		int promtx = xx / 40 - x / 40 + 11;
@@ -2049,26 +2049,26 @@ BOOLEAN Server1::InitGfx(HWND win, HINSTANCE hInst)
 
 	
 	/*
-	Необходимая инициализационная работа:
-		1. Инициализировать библиотеку D3DX.
-		2. Создать Контекст.
-		3. Взять устройство lp_D3DDevice и настроить его рендеринг.
-		4. Создать текстуры из файлов.
-		5. Создать и включить источник света.
-		6. Создать материал.
-		7. Создать и настроить основные матрицы.
+	РќРµРѕР±С…РѕРґРёРјР°СЏ РёРЅРёС†РёР°Р»РёР·Р°С†РёРѕРЅРЅР°СЏ СЂР°Р±РѕС‚Р°:
+		1. РРЅРёС†РёР°Р»РёР·РёСЂРѕРІР°С‚СЊ Р±РёР±Р»РёРѕС‚РµРєСѓ D3DX.
+		2. РЎРѕР·РґР°С‚СЊ РљРѕРЅС‚РµРєСЃС‚.
+		3. Р’Р·СЏС‚СЊ СѓСЃС‚СЂРѕР№СЃС‚РІРѕ lp_D3DDevice Рё РЅР°СЃС‚СЂРѕРёС‚СЊ РµРіРѕ СЂРµРЅРґРµСЂРёРЅРі.
+		4. РЎРѕР·РґР°С‚СЊ С‚РµРєСЃС‚СѓСЂС‹ РёР· С„Р°Р№Р»РѕРІ.
+		5. РЎРѕР·РґР°С‚СЊ Рё РІРєР»СЋС‡РёС‚СЊ РёСЃС‚РѕС‡РЅРёРє СЃРІРµС‚Р°.
+		6. РЎРѕР·РґР°С‚СЊ РјР°С‚РµСЂРёР°Р».
+		7. РЎРѕР·РґР°С‚СЊ Рё РЅР°СЃС‚СЂРѕРёС‚СЊ РѕСЃРЅРѕРІРЅС‹Рµ РјР°С‚СЂРёС†С‹.
 
-	Внешние изменения:
-		1. Заменить флипы нарендеренного изображения на pContext->UpdateFrame(0);
-		2. Заменить очистку экрана на pContext->Clear( D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER );
-		3. Временно отключить рендеринг дисплея.
-		4. Проверить матрицу камеры на соответствие повороту-сдвигу. - (?)
+	Р’РЅРµС€РЅРёРµ РёР·РјРµРЅРµРЅРёСЏ:
+		1. Р—Р°РјРµРЅРёС‚СЊ С„Р»РёРїС‹ РЅР°СЂРµРЅРґРµСЂРµРЅРЅРѕРіРѕ РёР·РѕР±СЂР°Р¶РµРЅРёСЏ РЅР° pContext->UpdateFrame(0);
+		2. Р—Р°РјРµРЅРёС‚СЊ РѕС‡РёСЃС‚РєСѓ СЌРєСЂР°РЅР° РЅР° pContext->Clear( D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER );
+		3. Р’СЂРµРјРµРЅРЅРѕ РѕС‚РєР»СЋС‡РёС‚СЊ СЂРµРЅРґРµСЂРёРЅРі РґРёСЃРїР»РµСЏ.
+		4. РџСЂРѕРІРµСЂРёС‚СЊ РјР°С‚СЂРёС†Сѓ РєР°РјРµСЂС‹ РЅР° СЃРѕРѕС‚РІРµС‚СЃС‚РІРёРµ РїРѕРІРѕСЂРѕС‚Сѓ-СЃРґРІРёРіСѓ. - (?)
 	*/
 	
 	
 	
 	
-	// Инициализация библиотеки D3DX:
+	// РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё D3DX:
 	if ( FAILED( D3DXInitialize() ) )
 	{
 		//return E_FAIL;
@@ -2076,21 +2076,21 @@ BOOLEAN Server1::InitGfx(HWND win, HINSTANCE hInst)
 
 
 
-	// Создание контекста, содержащего устройства:
+	// РЎРѕР·РґР°РЅРёРµ РєРѕРЅС‚РµРєСЃС‚Р°, СЃРѕРґРµСЂР¶Р°С‰РµРіРѕ СѓСЃС‚СЂРѕР№СЃС‚РІР°:
 	if ( FAILED( hr = D3DXCreateContextEx(
-		D3DX_DEFAULT,            // Наивысший возможный уровень акселерации.
-		D3DX_CONTEXT_FULLSCREEN, // (было 0)
-		win,                     // Окно.
-		NULL,                    // Фокус окна.
-		D3DX_DEFAULT,            // 16-бит цвет по дефолту в фул-скрине.
-		0,                       // Резервируемая глубина альфа-канала.
-		D3DX_DEFAULT,            // Глубина, дефолт - максимум.
-		0,                       // Стенцил.
-		1,                       // Количество бэк-буферов. Можно ставить дефолт (1).
-		D3DX_DEFAULT,            // Ширина. Дефолт - 640.
-		D3DX_DEFAULT,            // Высота. Дефолт - 480.
-		D3DX_DEFAULT,            // Частота.
-		&pContext ) ) )          // Контекст.
+		D3DX_DEFAULT,            // РќР°РёРІС‹СЃС€РёР№ РІРѕР·РјРѕР¶РЅС‹Р№ СѓСЂРѕРІРµРЅСЊ Р°РєСЃРµР»РµСЂР°С†РёРё.
+		D3DX_CONTEXT_FULLSCREEN, // (Р±С‹Р»Рѕ 0)
+		win,                     // РћРєРЅРѕ.
+		NULL,                    // Р¤РѕРєСѓСЃ РѕРєРЅР°.
+		D3DX_DEFAULT,            // 16-Р±РёС‚ С†РІРµС‚ РїРѕ РґРµС„РѕР»С‚Сѓ РІ С„СѓР»-СЃРєСЂРёРЅРµ.
+		0,                       // Р РµР·РµСЂРІРёСЂСѓРµРјР°СЏ РіР»СѓР±РёРЅР° Р°Р»СЊС„Р°-РєР°РЅР°Р»Р°.
+		D3DX_DEFAULT,            // Р“Р»СѓР±РёРЅР°, РґРµС„РѕР»С‚ - РјР°РєСЃРёРјСѓРј.
+		0,                       // РЎС‚РµРЅС†РёР».
+		1,                       // РљРѕР»РёС‡РµСЃС‚РІРѕ Р±СЌРє-Р±СѓС„РµСЂРѕРІ. РњРѕР¶РЅРѕ СЃС‚Р°РІРёС‚СЊ РґРµС„РѕР»С‚ (1).
+		D3DX_DEFAULT,            // РЁРёСЂРёРЅР°. Р”РµС„РѕР»С‚ - 640.
+		D3DX_DEFAULT,            // Р’С‹СЃРѕС‚Р°. Р”РµС„РѕР»С‚ - 480.
+		D3DX_DEFAULT,            // Р§Р°СЃС‚РѕС‚Р°.
+		&pContext ) ) )          // РљРѕРЅС‚РµРєСЃС‚.
 	{
 		//return hr;
 	}
@@ -2098,17 +2098,17 @@ BOOLEAN Server1::InitGfx(HWND win, HINSTANCE hInst)
 
 
 
-	// Взятие устройства D3D:
+	// Р’Р·СЏС‚РёРµ СѓСЃС‚СЂРѕР№СЃС‚РІР° D3D:
 	lp_D3DDevice = pContext->GetD3DDevice();
 	if ( lp_D3DDevice == NULL )
 	{
-		//return E_FAIL; // Остальные по аналогии.
+		//return E_FAIL; // РћСЃС‚Р°Р»СЊРЅС‹Рµ РїРѕ Р°РЅР°Р»РѕРіРёРё.
 	}
 
 
 
 
-	// Создание текстур:
+	// РЎРѕР·РґР°РЅРёРµ С‚РµРєСЃС‚СѓСЂ:
 	// LPDIRECTDRAWSURFACE7 lp_DDSTexture;
 	// LPDIRECTDRAWSURFACE7 lp_DDSTexMenuBack1;
 	// LPDIRECTDRAWSURFACE7 lp_DDSTexMenuHelp1;
@@ -2121,16 +2121,16 @@ BOOLEAN Server1::InitGfx(HWND win, HINSTANCE hInst)
 	// LPDIRECTDRAWSURFACE7 lp_DDSTexGameFire_t2;
 	// LPDIRECTDRAWSURFACE7 lp_DDSTexGameFire_b1;
 	DWORD mipLevel = 1;
-	hr = D3DXCreateTextureFromFile( lp_D3DDevice,      // Устройство.
-									NULL,              // Флаги.
-									NULL,      // Ширина.
-									NULL,      // Высота.
-									NULL,   // Формат пиксела.
-									NULL,              // Палитра.
-									&lp_DDSTexture,    // Сурфейс.
-									&mipLevel,         // Мипмап-левел.
-									"texture.bmp",     // Имя файла.
-									D3DX_FT_DEFAULT ); // Тип фильтрации.
+	hr = D3DXCreateTextureFromFile( lp_D3DDevice,      // РЈСЃС‚СЂРѕР№СЃС‚РІРѕ.
+									NULL,              // Р¤Р»Р°РіРё.
+									NULL,      // РЁРёСЂРёРЅР°.
+									NULL,      // Р’С‹СЃРѕС‚Р°.
+									NULL,   // Р¤РѕСЂРјР°С‚ РїРёРєСЃРµР»Р°.
+									NULL,              // РџР°Р»РёС‚СЂР°.
+									&lp_DDSTexture,    // РЎСѓСЂС„РµР№СЃ.
+									&mipLevel,         // РњРёРїРјР°Рї-Р»РµРІРµР».
+									"texture.bmp",     // РРјСЏ С„Р°Р№Р»Р°.
+									D3DX_FT_DEFAULT ); // РўРёРї С„РёР»СЊС‚СЂР°С†РёРё.
 	hr = D3DXCreateTextureFromFile( lp_D3DDevice,
 									NULL,
 									NULL,
@@ -2354,7 +2354,7 @@ BOOLEAN Server1::InitGfx(HWND win, HINSTANCE hInst)
 
 
 
-	// Взятие бэк-буфера.
+	// Р’Р·СЏС‚РёРµ Р±СЌРє-Р±СѓС„РµСЂР°.
 	lp_DDSBack = pContext->GetBackBuffer(0);
 	if (lp_DDSBack == NULL)
 		lp_DDSBack = pContext->GetBackBuffer(1);
@@ -2472,11 +2472,11 @@ void Server1::CloseProgram()
 
 /*
 
-ЛЕГЕНДА КНОПОК МЕНЮ:
+Р›Р•Р“Р•РќР”Рђ РљРќРћРџРћРљ РњР•РќР®:
 
-1 - старт
-2 - хелп
-3 - выход
+1 - СЃС‚Р°СЂС‚
+2 - С…РµР»Рї
+3 - РІС‹С…РѕРґ
 
 */
 
@@ -3102,7 +3102,7 @@ void Server1::DoHelpPages()
 #endif
 }
 
-void Server1::ShowNag(DWORD numb) // Для чего нужен параметр numb ?
+void Server1::ShowNag(DWORD numb) // Р”Р»СЏ С‡РµРіРѕ РЅСѓР¶РµРЅ РїР°СЂР°РјРµС‚СЂ numb ?
 {
 	HRESULT hr;
 	if (!mode_filtered)
@@ -3151,23 +3151,23 @@ void Server1::LoadStage(DWORD numb, BOOLEAN isn)
 		prestep = 2;*/
 /*
 
-ЛЕГЕНДА ЭЛЕМЕНТОВ КАРТЫ:
+Р›Р•Р“Р•РќР”Рђ Р­Р›Р•РњР•РќРўРћР’ РљРђР РўР«:
 
-1. Координаты базы игрока.
-2. Наличие базы врага 1.
+1. РљРѕРѕСЂРґРёРЅР°С‚С‹ Р±Р°Р·С‹ РёРіСЂРѕРєР°.
+2. РќР°Р»РёС‡РёРµ Р±Р°Р·С‹ РІСЂР°РіР° 1.
    ...
-12. Наличие базы врага 10.
-13. Координаты базы врага 1.
+12. РќР°Р»РёС‡РёРµ Р±Р°Р·С‹ РІСЂР°РіР° 10.
+13. РљРѕРѕСЂРґРёРЅР°С‚С‹ Р±Р°Р·С‹ РІСЂР°РіР° 1.
     ...
-23. Координаты базы врага 10.
-24. Тип рождаемых танков базы врага 1.
+23. РљРѕРѕСЂРґРёРЅР°С‚С‹ Р±Р°Р·С‹ РІСЂР°РіР° 10.
+24. РўРёРї СЂРѕР¶РґР°РµРјС‹С… С‚Р°РЅРєРѕРІ Р±Р°Р·С‹ РІСЂР°РіР° 1.
     ...
-34. Тип рождаемых танков базы врага 10.
-35. Задержка при рождаении танков в базе врага 1.
+34. РўРёРї СЂРѕР¶РґР°РµРјС‹С… С‚Р°РЅРєРѕРІ Р±Р°Р·С‹ РІСЂР°РіР° 10.
+35. Р—Р°РґРµСЂР¶РєР° РїСЂРё СЂРѕР¶РґР°РµРЅРёРё С‚Р°РЅРєРѕРІ РІ Р±Р°Р·Рµ РІСЂР°РіР° 1.
     ...
-45. Задержка при рождаении танков в базе врага 10.
-46. Маска разрешенных бонусов.
-47. Массив карты.
+45. Р—Р°РґРµСЂР¶РєР° РїСЂРё СЂРѕР¶РґР°РµРЅРёРё С‚Р°РЅРєРѕРІ РІ Р±Р°Р·Рµ РІСЂР°РіР° 10.
+46. РњР°СЃРєР° СЂР°Р·СЂРµС€РµРЅРЅС‹С… Р±РѕРЅСѓСЃРѕРІ.
+47. РњР°СЃСЃРёРІ РєР°СЂС‚С‹.
  
 */
 	new_go_fwd  = FALSE;
@@ -3195,13 +3195,13 @@ void Server1::LoadStage(DWORD numb, BOOLEAN isn)
 	HANDLE hndl = CreateFile(fname, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
 	SetFilePointer(hndl, (numb - 1) * MAP_SIZE_STAGE + prestep, NULL, FILE_BEGIN);
 	/*
-	ЛЕГЕНДА БАЙТОВ:
-	1. X, Y базы игрока.
-	2. Список наличия баз.
-	3. Список координат (x, y) баз.
-	4. Типы баз.
-	5. Задержки баз.
-	6. Маска бонусов.
+	Р›Р•Р“Р•РќР”Рђ Р‘РђР™РўРћР’:
+	1. X, Y Р±Р°Р·С‹ РёРіСЂРѕРєР°.
+	2. РЎРїРёСЃРѕРє РЅР°Р»РёС‡РёСЏ Р±Р°Р·.
+	3. РЎРїРёСЃРѕРє РєРѕРѕСЂРґРёРЅР°С‚ (x, y) Р±Р°Р·.
+	4. РўРёРїС‹ Р±Р°Р·.
+	5. Р—Р°РґРµСЂР¶РєРё Р±Р°Р·.
+	6. РњР°СЃРєР° Р±РѕРЅСѓСЃРѕРІ.
 	*/
 	numSurfTexture = ReadDigits(hndl, 1);
 	ShiftLine(hndl);

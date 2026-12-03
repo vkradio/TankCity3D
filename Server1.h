@@ -166,30 +166,30 @@ public:
 
 	BOOLEAN    mode_filtered;
 
-	BOOLEAN    isRegistered;  // Зарегистрированная версия?
-	SYSTEMTIME shareTime;     // Сколько времени дано на регистрацию?
-	DWORD      curStage;      // Следующий этап.
-	DWORD      hiScore;       // Набрано очков.
-	DWORD      gLives;        // Сколько жизней у игрока?
-	BOOLEAN    isMenuOrHelp;  // Сейчас меню или хелп?
-	DWORD      helpPage;      // Номер текущей страницы хелпа.
-	DWORD      menuButton;    // Текущая кнопка меню.
-	BOOLEAN    isMenuLoad;    // Меню загружается?
-	BOOLEAN    isMenuUnload;  // Меню выгружается?
-	DWORD      loadStep;      // Шаг погрузочной секвенции меню.
-	DWORD      loadStep2;     // Вспомогательный шаг меню.
-	BOOLEAN    isButtonChange;// Кнопка меняется сейчас?
-	DWORD      nextButton;    // Какая кнопка будет следующей?
-	DWORD      changeStep;    // Шаг секвенции смены кнопок.
-	BOOLEAN    isExit;        // Сейчас следует выйти из игры?
-	BOOLEAN    isHelp;        // Сейчас следует вывести хелп?
-	BOOLEAN    isGame;        // Сейчас следует запустить игру?
-	BOOLEAN    pressedSpace;  // Был ли нажат пробел? (в хелпе)
-	DWORD      killedT1;      // Убито танков типа 1
+	BOOLEAN    isRegistered;  // Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅРЅР°СЏ РІРµСЂСЃРёСЏ?
+	SYSTEMTIME shareTime;     // РЎРєРѕР»СЊРєРѕ РІСЂРµРјРµРЅРё РґР°РЅРѕ РЅР° СЂРµРіРёСЃС‚СЂР°С†РёСЋ?
+	DWORD      curStage;      // РЎР»РµРґСѓСЋС‰РёР№ СЌС‚Р°Рї.
+	DWORD      hiScore;       // РќР°Р±СЂР°РЅРѕ РѕС‡РєРѕРІ.
+	DWORD      gLives;        // РЎРєРѕР»СЊРєРѕ Р¶РёР·РЅРµР№ Сѓ РёРіСЂРѕРєР°?
+	BOOLEAN    isMenuOrHelp;  // РЎРµР№С‡Р°СЃ РјРµРЅСЋ РёР»Рё С…РµР»Рї?
+	DWORD      helpPage;      // РќРѕРјРµСЂ С‚РµРєСѓС‰РµР№ СЃС‚СЂР°РЅРёС†С‹ С…РµР»РїР°.
+	DWORD      menuButton;    // РўРµРєСѓС‰Р°СЏ РєРЅРѕРїРєР° РјРµРЅСЋ.
+	BOOLEAN    isMenuLoad;    // РњРµРЅСЋ Р·Р°РіСЂСѓР¶Р°РµС‚СЃСЏ?
+	BOOLEAN    isMenuUnload;  // РњРµРЅСЋ РІС‹РіСЂСѓР¶Р°РµС‚СЃСЏ?
+	DWORD      loadStep;      // РЁР°Рі РїРѕРіСЂСѓР·РѕС‡РЅРѕР№ СЃРµРєРІРµРЅС†РёРё РјРµРЅСЋ.
+	DWORD      loadStep2;     // Р’СЃРїРѕРјРѕРіР°С‚РµР»СЊРЅС‹Р№ С€Р°Рі РјРµРЅСЋ.
+	BOOLEAN    isButtonChange;// РљРЅРѕРїРєР° РјРµРЅСЏРµС‚СЃСЏ СЃРµР№С‡Р°СЃ?
+	DWORD      nextButton;    // РљР°РєР°СЏ РєРЅРѕРїРєР° Р±СѓРґРµС‚ СЃР»РµРґСѓСЋС‰РµР№?
+	DWORD      changeStep;    // РЁР°Рі СЃРµРєРІРµРЅС†РёРё СЃРјРµРЅС‹ РєРЅРѕРїРѕРє.
+	BOOLEAN    isExit;        // РЎРµР№С‡Р°СЃ СЃР»РµРґСѓРµС‚ РІС‹Р№С‚Рё РёР· РёРіСЂС‹?
+	BOOLEAN    isHelp;        // РЎРµР№С‡Р°СЃ СЃР»РµРґСѓРµС‚ РІС‹РІРµСЃС‚Рё С…РµР»Рї?
+	BOOLEAN    isGame;        // РЎРµР№С‡Р°СЃ СЃР»РµРґСѓРµС‚ Р·Р°РїСѓСЃС‚РёС‚СЊ РёРіСЂСѓ?
+	BOOLEAN    pressedSpace;  // Р‘С‹Р» Р»Рё РЅР°Р¶Р°С‚ РїСЂРѕР±РµР»? (РІ С…РµР»РїРµ)
+	DWORD      killedT1;      // РЈР±РёС‚Рѕ С‚Р°РЅРєРѕРІ С‚РёРїР° 1
 	DWORD      killedT2;      // -//-
 	DWORD      killedT3;      // -//-
 	DWORD      killedT4;      // -//-
-	BOOLEAN    isVictory;     // Этап завершен победой?
+	BOOLEAN    isVictory;     // Р­С‚Р°Рї Р·Р°РІРµСЂС€РµРЅ РїРѕР±РµРґРѕР№?
 	BOOLEAN    IsRegistered();
 	BOOLEAN    ShareOff();
 	void       RenderMenu();
@@ -222,11 +222,11 @@ public:
 	DWORD     game_state;
 	DWORD     totalStages;
 	/*
-	ЛЕГЕНДА:
-	1. Меню;
-	2. Загрузка этапа;
-	3. Выгрузка этапа;
-	4. Игра.
+	Р›Р•Р“Р•РќР”Рђ:
+	1. РњРµРЅСЋ;
+	2. Р—Р°РіСЂСѓР·РєР° СЌС‚Р°РїР°;
+	3. Р’С‹РіСЂСѓР·РєР° СЌС‚Р°РїР°;
+	4. РРіСЂР°.
 	*/
 
 	BOOLEAN   InitGfx(HWND win, HINSTANCE hInst);
@@ -237,11 +237,11 @@ public:
 	void      IncScore(DWORD num);
 
 	// =======
-	BOOLEAN   enemyBases; // Есть ли базы врагов?
-	BOOLEAN   enemyTanks; // Есть ли танки врагов?
-	DWORD     endTime;    // Время до выхода из этапа.
-	BOOLEAN   gamerBase;  // Жива ли база игрока?
-	BOOLEAN   isCFocMove; // Движется ли фокус камеры?
+	BOOLEAN   enemyBases; // Р•СЃС‚СЊ Р»Рё Р±Р°Р·С‹ РІСЂР°РіРѕРІ?
+	BOOLEAN   enemyTanks; // Р•СЃС‚СЊ Р»Рё С‚Р°РЅРєРё РІСЂР°РіРѕРІ?
+	DWORD     endTime;    // Р’СЂРµРјСЏ РґРѕ РІС‹С…РѕРґР° РёР· СЌС‚Р°РїР°.
+	BOOLEAN   gamerBase;  // Р–РёРІР° Р»Рё Р±Р°Р·Р° РёРіСЂРѕРєР°?
+	BOOLEAN   isCFocMove; // Р”РІРёР¶РµС‚СЃСЏ Р»Рё С„РѕРєСѓСЃ РєР°РјРµСЂС‹?
 
 	DWORD      timeGI;
 	DWORD      locGI;
