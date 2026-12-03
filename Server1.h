@@ -27,6 +27,8 @@ private:
 
 	void ReloadTime();
 	void ShowError(HRESULT hr);
+	void SanitizeArr1(int& promtx, int& promty);
+	void SanitizeArr1Value(DWORD& arrValue);
 
 BOOLEAN              d_useHardware;
 BOOLEAN              d_useFlipping;
