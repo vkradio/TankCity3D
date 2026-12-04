@@ -1527,7 +1527,7 @@ void Server1::SanitizeArr1(int& promtx, int& promty)
         promtx = 0;
     }
 
-    if (promty >= 21)
+    if (promty >= 22)
     {
         promty = 21;
     }
