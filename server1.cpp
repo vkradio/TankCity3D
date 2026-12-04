@@ -1542,7 +1542,7 @@ void Server1::SanitizeArr1Value(DWORD& arrValue)
 {
     if (arrValue >= 5)
     {
-        arrValue = 5;
+        arrValue = 4;
     }
 }
 
