@@ -1,7 +1,7 @@
 #ifndef __SERVER1_H__
 #define __SERVER1_H__
 
-//#define MODE_TEXTURED
+#define MODE_TEXTURED
 //#define MODE_EXTHIDDEN
 #include "XLoader1.h"
 

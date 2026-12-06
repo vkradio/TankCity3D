@@ -4,7 +4,7 @@
 #include "server1.h"
 #include <stdio.h>
 
-//#define MODE_TEXTURED
+#define MODE_TEXTURED
 //#define MODE_EXTHIDDEN
 
 void Server1::CloseGfx()
