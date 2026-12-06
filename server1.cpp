@@ -1485,7 +1485,7 @@ void Server1::Rend(int xx, int yy)
 	
 	// Рендеринг объекта карты.
 	DWORD content = map.GetContent(DWORD(xxx), DWORD(yyy));
-	if (content != 0)
+	if (content != 0 && content <= 8)
 	{
 		if ((content == 3) && (mode_filtered))
 		{
