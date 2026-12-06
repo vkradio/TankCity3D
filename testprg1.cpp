@@ -47,12 +47,16 @@ HRESULT CALLBACK TextureSearchCallback(LPDDPIXELFORMAT pddpf, LPVOID param)
     return DDENUMRET_CANCEL;
 }
 
+bool g_bQuit = false;
+
 LONG FAR PASCAL WindowProc(HWND win, UINT msg, 
     WPARAM wparam, LPARAM lparam)
 {
     switch (msg)
 	{
 		case WM_DESTROY:
+        case WM_CLOSE:
+            g_bQuit = true;
 			break;
 		case WM_ACTIVATE:
 			break;
@@ -93,8 +97,8 @@ int APIENTRY WinMain(HINSTANCE hInstance,
  
     // Create our main window
     HWND win = CreateWindow( TEXT("Render Window"),
-                              TEXT("Uno momento..."),
-                              WS_EX_TOPMOST, CW_USEDEFAULT,
+                              TEXT("Tank City 3D"),
+                              WS_EX_TOPMOST | WS_SYSMENU | WS_CAPTION, CW_USEDEFAULT,
                               CW_USEDEFAULT, 300, 300, 0L, 0L, hInstance, 0L );
     ShowWindow( win, SW_SHOWNORMAL );
     UpdateWindow( win );
@@ -117,11 +121,19 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 	{
 		if (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE))
 		{
-			if (msg.message == WM_QUIT)
-				break;
+            if (msg.message == WM_QUIT)
+            {
+                g_bQuit = true;
+            }
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
 		}
+
+        if (g_bQuit)
+        {
+            break;
+        }
+
 		switch (server.game_state)
 		{
 		case 1 : // Меню.
